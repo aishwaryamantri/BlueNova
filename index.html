@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReefPulse — Hackathon Fish Game &amp; Living Reef Simulator</title>
+  <meta
+    name="description"
+    content="ReefPulse is a playable fish arcade hackathon project where eating algae, rescuing plankton, and clearing microplastics restores a bleached coral reef in real time."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient ocean bubbles background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ray ray-1"></span>
+    <span class="ray ray-2"></span>
+    <span class="ray ray-3"></span>
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+    <span class="bubble b5"></span>
+    <span class="bubble b6"></span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="ReefPulse Home">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" fill="url(#brandGrad)" opacity="0.22" stroke="#38f9d7" stroke-width="1.5"/>
+          <path d="M9 18C12.5 11.5 21 11.5 26 18C21 24.5 12.5 24.5 9 18Z" fill="url(#fishGrad)"/>
+          <path d="M25.5 18L31 13V23L25.5 18Z" fill="#ff9a5a"/>
+          <circle cx="13.5" cy="16.5" r="1.7" fill="#062030"/>
+          <circle cx="13.1" cy="16.1" r="0.6" fill="#fff"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38f9d7"/>
+              <stop offset="1" stop-color="#4389ff"/>
+            </linearGradient>
+            <linearGradient id="fishGrad" x1="9" y1="12" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38f9d7"/>
+              <stop offset="1" stop-color="#ffd166"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Reef<strong>Pulse</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#play">Play Game</a>
+        <a href="#idea">The Concept</a>
+        <a href="#features">Mechanics</a>
+        <a href="#leaderboard">Scoreboard</a>
+        <a href="#pitch">Hackathon Pitch</a>
+      </nav>
+
+      <a href="#play" class="btn btn-sm btn-primary">Launch Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          Hackathon Winner Concept • Eco-Gaming &amp; Web Canvas
+        </div>
+        <h1>
+          Swim, Grow &amp; Bring a
+          <span class="gradient-text">Living Coral Reef</span>
+          Back to Life
+        </h1>
+        <p class="hero-subtitle">
+          <strong>ReefPulse</strong> turns ocean conservation into an addictive arcade fish game.
+          Pilot your evolving reef fish, gobble glowing plankton, dash through microplastics with
+          a bubble shield, and watch bleached corals bloom into vibrant color in real time.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#play" class="btn btn-primary btn-lg">
+            <span>▶ Play Live Demo</span>
+          </a>
+          <a href="#pitch" class="btn btn-ghost btn-lg">
+            View Pitch &amp; Architecture
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-chip">
+            <strong>60 FPS</strong>
+            <span>Zero-dependency Canvas</span>
+          </div>
+          <div class="stat-chip">
+            <strong>4 Stages</strong>
+            <span>Fish Evolution Chain</span>
+          </div>
+          <div class="stat-chip">
+            <strong>Real-Time</strong>
+            <span>Reef Color Restoration</span>
+          </div>
+          <div class="stat-chip">
+            <strong>Web Audio</strong>
+            <span>Synthesized Sound FX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="showcase-card">
+          <div class="showcase-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="showcase-title">reef-telemetry.live</span>
+          </div>
+          <div class="species-grid">
+            <div class="species-item active">
+              <div class="species-badge" style="--c:#ff8a5b">1</div>
+              <div>
+                <strong>Clownfish</strong>
+                <span>Agile starter • Fast turns</span>
+              </div>
+            </div>
+            <div class="species-item">
+              <div class="species-badge" style="--c:#ffd166">2</div>
+              <div>
+                <strong>Butterflyfish</strong>
+                <span>Magnet aura • +20% combo</span>
+              </div>
+            </div>
+            <div class="species-item">
+              <div class="species-badge" style="--c:#4cc9f0">3</div>
+              <div>
+                <strong>Royal Tang</strong>
+                <span>Longer Bubble Shield dash</span>
+              </div>
+            </div>
+            <div class="species-item">
+              <div class="species-badge" style="--c:#38f9d7">4</div>
+              <div>
+                <strong>Manta Guardian</strong>
+                <span>Reef bloom shockwave</span>
+              </div>
+            </div>
+          </div>
+          <div class="mini-reef-meter">
+            <div class="mini-meter-top">
+              <span>Live Reef Health</span>
+              <span id="heroReefPct">32%</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" id="heroReefBar" style="width: 32%"></div>
+            </div>
+            <p class="mini-note">Updates automatically as you play the game below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playable Game Section -->
+    <section class="section game-section" id="play">
+      <div class="section-heading">
+        <span class="eyebrow">Playable Prototype</span>
+        <h2>ReefPulse Arcade Arena</h2>
+        <p>
+          Move with <strong>Mouse / Touch</strong> or <strong>Arrow Keys / WASD</strong>.
+          Press <strong>Space</strong> or <strong>Click</strong> to trigger a
+          <strong>Bubble Dash</strong> that smashes drifting microplastics for bonus points.
+        </p>
+      </div>
+
+      <div class="game-shell">
+        <!-- Top HUD bar -->
+        <div class="hud-bar">
+          <div class="hud-group">
+            <div class="hud-pill">
+              <span class="hud-label">Score</span>
+              <strong id="hudScore">0</strong>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">Best</span>
+              <strong id="hudBest">0</strong>
+            </div>
+            <div class="hud-pill combo-pill">
+              <span class="hud-label">Combo</span>
+              <strong id="hudCombo">x1</strong>
+            </div>
+          </div>
+
+          <div class="hud-meter-wrap">
+            <div class="hud-meter-labels">
+              <span>Reef Vitality</span>
+              <span id="hudReefText">28% • Recovering</span>
+            </div>
+            <div class="hud-meter">
+              <div class="hud-meter-fill" id="hudReefFill" style="width: 28%"></div>
+            </div>
+          </div>
+
+          <div class="hud-group hud-right">
+            <div class="hud-pill">
+              <span class="hud-label">Stage</span>
+              <strong id="hudStage">Clownfish</strong>
+            </div>
+            <div class="hud-pill hearts-pill" aria-label="Lives">
+              <span class="hud-label">HP</span>
+              <strong id="hudLives">❤️❤️❤️</strong>
+            </div>
+            <button type="button" class="icon-btn" id="soundToggle" title="Toggle sound effects" aria-label="Toggle sound">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas Arena -->
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" width="1120" height="580" aria-label="ReefPulse playable fish game"></canvas>
+
+          <!-- Overlay: Start / Pause / Game Over / Victory -->
+          <div class="game-overlay" id="gameOverlay">
+            <div class="overlay-card">
+              <div class="overlay-badge" id="overlayBadge">LIVE HACKATHON BUILD</div>
+              <h3 id="overlayTitle">Ready to Restore the Reef?</h3>
+              <p id="overlayDesc">
+                Collect glowing plankton &amp; golden pearls to evolve your fish, heal the coral
+                reef to 100%, and dash through gray microplastics while dodging roaming predators.
+              </p>
+
+              <div class="overlay-legend">
+                <div><span class="swatch sw-plankton"></span> Plankton (+10)</div>
+                <div><span class="swatch sw-pearl"></span> Bio-Pearl (+40)</div>
+                <div><span class="swatch sw-plastic"></span> Plastic (Dash to clear!)</div>
+                <div><span class="swatch sw-shark"></span> Predator (Dodge!)</div>
+              </div>
+
+              <div class="overlay-controls">
+                <label class="mode-toggle">
+                  <input type="checkbox" id="judgeModeToggle" />
+                  <span>Fast Judge Demo Mode (2× reef growth)</span>
+                </label>
+              </div>
+
+              <div class="overlay-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="startBtn">
+                  ▶ Start Swimming
+                </button>
+                <button type="button" class="btn btn-ghost hidden" id="resumeBtn">
+                  Resume
+                </button>
+              </div>
+              <p class="overlay-hint">Press <strong>P</strong> to pause • <strong>Space</strong> to Bubble Dash</p>
+            </div>
+          </div>
+
+          <!-- Floating dash gauge inside canvas corner -->
+          <div class="dash-gauge" aria-label="Bubble Dash Charge">
+            <span>DASH</span>
+            <div class="dash-track">
+              <div class="dash-fill" id="dashFill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- Live toast message -->
+          <div class="game-toast" id="gameToast" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Bottom quick bar -->
+        <div class="game-footer-bar">
+          <div class="control-tags">
+            <span><kbd>Mouse</kbd> / <kbd>WASD</kbd> Swim</span>
+            <span><kbd>Space</kbd> / <kbd>Click</kbd> Bubble Dash</span>
+            <span><kbd>P</kbd> Pause</span>
+          </div>
+          <div class="quick-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="pauseBtn">Pause</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="restartBtn">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Cards below game -->
+      <div class="telemetry-strip">
+        <div class="telemetry-card">
+          <span class="tel-label">Plankton Rescued</span>
+          <strong id="telPlankton">0</strong>
+        </div>
+        <div class="telemetry-card">
+          <span class="tel-label">Plastics Cleared</span>
+          <strong id="telPlastics">0</strong>
+        </div>
+        <div class="telemetry-card">
+          <span class="tel-label">Bio-Pearls Found</span>
+          <strong id="telPearls">0</strong>
+        </div>
+        <div class="telemetry-card">
+          <span class="tel-label">Session Time</span>
+          <strong id="telTime">00:00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Concept Section -->
+    <section class="section" id="idea">
+      <div class="section-heading">
+        <span class="eyebrow">The Hackathon Idea</span>
+        <h2>Why ReefPulse Stands Out to Judges</h2>
+        <p>
+          Classic fish games are instantly fun, but pairing arcade gameplay with a visible
+          environmental feedback loop creates a memorable, high-impact hackathon demo.
+        </p>
+      </div>
+
+      <div class="cards-grid three">
+        <article class="glass-card">
+          <div class="card-icon">🌊</div>
+          <h3>The Problem</h3>
+          <p>
+            Over 50% of shallow coral reefs have experienced severe bleaching, and ocean plastic
+            pollution is hard for younger audiences to visualize from static charts alone.
+          </p>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-icon">🐠</div>
+          <h3>The Solution</h3>
+          <p>
+            A zero-install web game inspired by <em>Feeding Frenzy</em> where every action visibly
+            transforms a bleached underwater world into a thriving, colorful ecosystem.
+          </p>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3>Why It Wins Hackathons</h3>
+          <p>
+            Instant 5-second hook for judges, zero setup, tactile Web Audio feedback, live telemetry
+            UI, and a clear roadmap for classrooms, multiplayer co-op, and ocean APIs.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Game Mechanics & Features -->
+    <section class="section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">Core Mechanics</span>
+        <h2>Designed for Instant Replayability</h2>
+      </div>
+
+      <div class="cards-grid two">
+        <div class="feature-row">
+          <div class="feat-num">01</div>
+          <div>
+            <h3>Reactive Bleached-to-Vibrant Reef</h3>
+            <p>
+              The procedural coral garden at the bottom of the canvas shifts smoothly from ash-gray
+              to glowing magenta, teal, and gold based on your real-time Reef Vitality score.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feat-num">02</div>
+          <div>
+            <h3>Bubble Shield Dash Cleanup</h3>
+            <p>
+              Microplastics hurt you normally — unless you trigger Bubble Dash! Dashing turns your
+              fish into an eco-cleaning torpedo that shatters plastics into harmless bubbles.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feat-num">03</div>
+          <div>
+            <h3>4-Stage Fish Evolution</h3>
+            <p>
+              Grow from Clownfish to Butterflyfish, Royal Tang, and Manta Guardian. Each evolution
+              expands your fish silhouette, upgrades speed, and unlocks reef-saving bonuses.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feat-num">04</div>
+          <div>
+            <h3>Synthesized Web Audio Engine</h3>
+            <p>
+              No MP3 downloads required. Every bubble pop, pearl chime, combo step, dash burst, and
+              level-up fanfare is generated procedurally using the browser Web Audio API.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section class="section" id="leaderboard">
+      <div class="section-heading">
+        <span class="eyebrow">Community &amp; Demo Board</span>
+        <h2>Top Reef Guardians</h2>
+        <p>Your best runs are saved locally in your browser and ranked against sample reef heroes.</p>
+      </div>
+
+      <div class="leaderboard-panel">
+        <div class="lb-save-bar">
+          <input
+            type="text"
+            id="playerNameInput"
+            maxlength="18"
+            placeholder="Enter your guardian name (e.g. AquaNova)"
+            aria-label="Player name for leaderboard"
+          />
+          <button type="button" class="btn btn-primary btn-sm" id="saveNameBtn">Save Name</button>
+        </div>
+
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Guardian</th>
+              <th>Stage Reached</th>
+              <th>Reef Health</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hackathon Pitch Kit -->
+    <section class="section" id="pitch">
+      <div class="section-heading">
+        <span class="eyebrow">Ready to Present</span>
+        <h2>Hackathon Pitch Kit</h2>
+        <p>Switch tabs below to grab your 60-second pitch script, tech stack, and roadmap.</p>
+      </div>
+
+      <div class="pitch-panel">
+        <div class="tab-bar" role="tablist" aria-label="Pitch kit tabs">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="script">
+            60s Pitch Script
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stack">
+            Tech Stack
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="roadmap">
+            Future Roadmap
+          </button>
+        </div>
+
+        <div class="tab-content active" id="tab-script">
+          <div class="pitch-copy-box">
+            <p id="pitchScriptText">
+              "Hi judges! Coral reefs support 25% of marine life, yet most conservation apps are
+              walls of charts people close in 10 seconds. We built ReefPulse — a playable browser
+              fish game where you literally become a reef guardian. Every plankton you rescue and
+              every microplastic you smash with your Bubble Dash restores the bleached coral reef
+              in real time, evolves your fish across 4 species, and logs live eco-telemetry. It runs
+              at 60 FPS with zero external dependencies, procedural Web Audio sound effects, and a
+              built-in Fast Judge Demo mode. Swim in, hit Space to dash, and watch the reef bloom!"
+            </p>
+            <button type="button" class="btn btn-sm btn-ghost" id="copyPitchBtn">
+              Copy Pitch Script
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-stack">
+          <div class="stack-grid">
+            <div class="stack-item">
+              <strong>HTML5 Canvas 2D</strong>
+              <span>Custom 60 FPS loop, DPR scaling, caustic light rays, swaying kelp &amp; animated procedural fish sprites.</span>
+            </div>
+            <div class="stack-item">
+              <strong>Vanilla JavaScript (ES6+)</strong>
+              <span>Zero framework bloat, instant loading, decoupled game engine (<code>game.js</code>) and UI controller (<code>app.js</code>).</span>
+            </div>
+            <div class="stack-item">
+              <strong>Web Audio API</strong>
+              <span>Real-time oscillator synthesis for bubble pops, harmonic combos, dash bursts, and level-up chords.</span>
+            </div>
+            <div class="stack-item">
+              <strong>LocalStorage Persistence</strong>
+              <span>High scores, player guardian profile, and session telemetry persisted right in the browser.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-roadmap">
+          <ul class="roadmap-list">
+            <li><strong>Phase 1 (Weekend MVP — Built!):</strong> Playable solo arcade, 4 fish evolutions, Bubble Dash cleanup, reactive coral reef, procedural audio, and local leaderboard.</li>
+            <li><strong>Phase 2 (Multiplayer):</strong> WebSocket co-op rooms where 4 players team up to clean oil spills and rescue sea turtles together.</li>
+            <li><strong>Phase 3 (Real Ocean Data):</strong> Pull live NOAA sea-surface temperature &amp; coral bleaching alert feeds to shape daily reef challenges.</li>
+            <li><strong>Phase 4 (Impact &amp; Classrooms):</strong> Teacher quiz checkpoints between levels and verified tree/coral adoption milestones for high-score seasons.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>
+        Built for Hackathon Demo Day • <strong>ReefPulse</strong> — Playable Fish Game &amp; Living Reef Simulator
+      </p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
